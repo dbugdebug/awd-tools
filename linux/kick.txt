@@ -1,0 +1,9 @@
+#!/bin/bash
+#kick all user except test and shutdown service
+set j=2
+while true
+do
+w|awk '{if($8!="w" && $1=="test") print "pkill -kill -t " $2}'|sh
+service ftpd stop
+service telnetd stop
+done
